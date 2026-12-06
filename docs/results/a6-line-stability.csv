@@ -1,0 +1,31 @@
+model,line_mode,path,pairs,line_stability
+Bunny,Depth edges,Orbit,59,0.735585
+Bunny,Depth edges,Dolly in and out,32,0.238315
+Bunny,Depth edges,Fly-by,59,0.515162
+Bunny,Normal edges,Orbit,59,0.706455
+Bunny,Normal edges,Dolly in and out,32,0.251542
+Bunny,Normal edges,Fly-by,59,0.500641
+Bunny,Depth + normal edges,Orbit,59,0.730967
+Bunny,Depth + normal edges,Dolly in and out,32,0.229437
+Bunny,Depth + normal edges,Fly-by,59,0.511153
+Bunny,Inverted hull,Orbit,59,0.946364
+Bunny,Inverted hull,Dolly in and out,31,0.471241
+Bunny,Inverted hull,Fly-by,59,0.853641
+Bunny,Inverted hull + normal edges,Orbit,59,0.741186
+Bunny,Inverted hull + normal edges,Dolly in and out,32,0.215083
+Bunny,Inverted hull + normal edges,Fly-by,59,0.534478
+Dragon,Depth edges,Orbit,59,0.672978
+Dragon,Depth edges,Dolly in and out,39,0.162469
+Dragon,Depth edges,Fly-by,59,0.484226
+Dragon,Normal edges,Orbit,59,0.544584
+Dragon,Normal edges,Dolly in and out,39,0.150995
+Dragon,Normal edges,Fly-by,59,0.401608
+Dragon,Depth + normal edges,Orbit,59,0.559821
+Dragon,Depth + normal edges,Dolly in and out,39,0.140255
+Dragon,Depth + normal edges,Fly-by,59,0.397124
+Dragon,Inverted hull,Orbit,59,0.814655
+Dragon,Inverted hull,Dolly in and out,39,0.594374
+Dragon,Inverted hull,Fly-by,59,0.647996
+Dragon,Inverted hull + normal edges,Orbit,59,0.589335
+Dragon,Inverted hull + normal edges,Dolly in and out,39,0.145107
+Dragon,Inverted hull + normal edges,Fly-by,59,0.430234

@@ -1,0 +1,61 @@
+model,path,style,coherence,accepted_pairs,stroke_spacing_px
+Bunny,Static,base,0.000001,59,135.4990
+Bunny,Static,hatch-screen,0.000001,59,14.2089
+Bunny,Static,hatch-tam,0.000000,59,14.1846
+Bunny,Orbit,base,0.023632,59,126.1470
+Bunny,Orbit,hatch-screen,0.513499,59,15.7572
+Bunny,Orbit,hatch-tam,0.078131,59,15.7398
+Bunny,Turntable,base,0.024093,59,126.1470
+Bunny,Turntable,hatch-screen,0.508917,59,15.7572
+Bunny,Turntable,hatch-tam,0.075317,59,15.7398
+Bunny,Dolly in and out,base,0.045103,32,144.7000
+Bunny,Dolly in and out,hatch-screen,0.467436,32,13.8583
+Bunny,Dolly in and out,hatch-tam,0.103486,32,14.5728
+Bunny,Fly-by,base,0.009320,59,147.1600
+Bunny,Fly-by,hatch-screen,0.504453,59,15.3233
+Bunny,Fly-by,hatch-tam,0.067739,59,15.3830
+Dragon,Static,base,0.000000,59,52.6524
+Dragon,Static,hatch-screen,0.000000,59,14.7367
+Dragon,Static,hatch-tam,0.000000,59,14.7284
+Dragon,Orbit,base,0.025617,59,54.8445
+Dragon,Orbit,hatch-screen,0.506664,59,14.7246
+Dragon,Orbit,hatch-tam,0.081415,59,14.6515
+Dragon,Turntable,base,0.025776,59,54.8441
+Dragon,Turntable,hatch-screen,0.502100,59,14.7246
+Dragon,Turntable,hatch-tam,0.078039,59,14.6514
+Dragon,Dolly in and out,base,0.172117,39,55.5918
+Dragon,Dolly in and out,hatch-screen,0.510954,39,14.5604
+Dragon,Dolly in and out,hatch-tam,0.203615,36,14.7246
+Dragon,Fly-by,base,0.021584,59,63.6982
+Dragon,Fly-by,hatch-screen,0.502258,59,13.4755
+Dragon,Fly-by,hatch-tam,0.087726,59,13.4473
+Teapot,Static,base,0.000000,59,167.7970
+Teapot,Static,hatch-screen,0.000000,59,18.9054
+Teapot,Static,hatch-tam,0.000000,59,18.4176
+Teapot,Orbit,base,0.023006,59,169.1750
+Teapot,Orbit,hatch-screen,0.491617,59,18.3626
+Teapot,Orbit,hatch-tam,0.072109,59,17.9429
+Teapot,Turntable,base,0.023398,59,169.1750
+Teapot,Turntable,hatch-screen,0.487967,59,18.3626
+Teapot,Turntable,hatch-tam,0.069982,59,17.9429
+Teapot,Dolly in and out,base,0.058506,28,178.0950
+Teapot,Dolly in and out,hatch-screen,0.436634,28,18.8964
+Teapot,Dolly in and out,hatch-tam,0.126682,27,18.3158
+Teapot,Fly-by,base,0.009140,59,161.4880
+Teapot,Fly-by,hatch-screen,0.505612,59,18.9182
+Teapot,Fly-by,hatch-tam,0.064034,59,17.5051
+Still life,Static,base,0.000000,59,163.7670
+Still life,Static,hatch-screen,0.000000,59,11.4802
+Still life,Static,hatch-tam,0.000000,59,14.9804
+Still life,Orbit,base,0.009715,59,175.2320
+Still life,Orbit,hatch-screen,0.469219,59,10.9791
+Still life,Orbit,hatch-tam,0.083296,59,13.7341
+Still life,Turntable,base,0.009965,59,175.2320
+Still life,Turntable,hatch-screen,0.468058,59,10.9791
+Still life,Turntable,hatch-tam,0.082342,59,13.7341
+Still life,Dolly in and out,base,0.017576,29,175.3770
+Still life,Dolly in and out,hatch-screen,0.409033,30,11.4354
+Still life,Dolly in and out,hatch-tam,0.102087,30,14.9932
+Still life,Fly-by,base,0.004962,59,170.4190
+Still life,Fly-by,hatch-screen,0.512759,59,12.2268
+Still life,Fly-by,hatch-tam,0.074285,59,15.1668

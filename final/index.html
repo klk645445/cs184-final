@@ -233,7 +233,7 @@
 		instead of sliding across the image like a pattern printed on a shower door. We measured that property
 		rather than judging it by eye. Warping each frame onto the next with our own motion vectors and comparing
 		stroke pixels, object-space hatching comes out about six times more coherent than the screen-space version
-		on orbiting camera paths, and it costs 0.4 ms per frame to get there. Every style holds above 130 frames
+		on orbiting camera paths, and it costs 0.46 ms per frame to get there. Every style holds above 158 frames
 		per second at 1920 by 1080 on an AMD Radeon 780M, across meshes from 2,464 to 1,048,576 triangles.
 		</p>
 
@@ -475,7 +475,7 @@
 			<figure><img src="images/still-life__posterize.png" alt="Posterize"><figcaption>Posterization to an eight-colour palette</figcaption></figure>
 			<figure><img src="images/still-life__kuwahara.png" alt="Kuwahara"><figcaption>Kuwahara, radius 5 (see the limitation below)</figcaption></figure>
 			<figure><img src="images/still-life__watercolor.png" alt="Watercolor"><figcaption>Watercolor: paper grain, turbulence, edge darkening, wobble</figcaption></figure>
-			<figure><img src="images/teapot__halftone.png" alt="Halftone"><figcaption>Halftone, unfinished (see what we did not finish)</figcaption></figure>
+			<figure><img src="images/teapot__halftone.png" alt="Halftone"><figcaption>Halftone, dot radius from the tone on a rotated screen grid</figcaption></figure>
 		</div>
 
 		<h3>Lines on top of any style</h3>
@@ -497,47 +497,54 @@
 
 
 		<p>
-			We measured halftone stroke spacing over 60-frame dolly camera paths at
-			972 &times; 775 resolution. With a grid angle of 0&deg;, configured
-			dot spacings of 10 and 20 pixels produced average measured ink-run
-			spacings of 14.70 and 26.14 pixels, respectively.
-			Spacing remained relatively stable during camera movement, although
-			missed or merged dots caused the metric to overestimate the underlying
-			grid spacing.
+		The B6 metric puts a number on what those four images show. Calibrated against a pattern of known pitch, it
+		reads a 10 pixel halftone grid as 15.1 and a 20 pixel grid as 26.9, because merged and missed dots make the
+		scan skip cells. The absolute value therefore runs high, and what the metric is good for is comparing one
+		frame against another of the same pattern.
+		</p>
+
+		<p>
+		That is the comparison below: the Bunny over a 60-frame dolly at 1920 by 1080, which pulls the camera from
+		5.5 units out to 1.7 and back. Halftone is measured at a grid angle of 0 degrees. Raw values for both models
+		and both paths are in <a href="data/b6-stroke-scale.csv">data/b6-stroke-scale.csv</a>.
 		</p>
 
 		<table>
-			<tr>
-				<th>Configured dot spacing</th>
-				<th class="n">Measured average</th>
-			</tr>
-			<tr>
-				<td>10 px</td>
-				<td class="n">14.70 px</td>
-			</tr>
-			<tr>
-				<td>20 px</td>
-				<td class="n">26.14 px</td>
-			</tr>
+			<tr><th>Pattern</th><th class="n">Mean spacing</th><th class="n">Min</th><th class="n">Max</th><th class="n">Max / min</th></tr>
+			<tr><td>Halftone, 10 px grid</td><td class="n">15.07 px</td><td class="n">14.67</td><td class="n">15.44</td><td class="n">1.05</td></tr>
+			<tr><td>Halftone, 20 px grid</td><td class="n">26.95 px</td><td class="n">25.33</td><td class="n">28.13</td><td class="n">1.11</td></tr>
+			<tr><td>Hatching, screen space</td><td class="n">13.86 px</td><td class="n">13.29</td><td class="n">14.38</td><td class="n">1.08</td></tr>
+			<tr><td>Hatching, object space (TAM)</td><td class="n">14.57 px</td><td class="n">13.09</td><td class="n">15.62</td><td class="n">1.19</td></tr>
 		</table>
+
+		<p>
+		The two screen-space patterns hold their spacing to within 5 and 8 percent across the whole dolly, which is
+		what they should do, since neither is attached to the model. The interesting row is the tonal art map at 19
+		percent. Its strokes are painted on the surface and the surface grows by a factor of three on screen over
+		this path, so a naive object-space texture would have tripled its spacing. Holding it to 19 percent is what
+		the nesting in resolution buys, and the residual comes from the GPU crossing mip levels.
+		</p>
 
 
 		<h3>Temporal coherence</h3>
 
 		<p>
 		Mean luminance difference over stroke pixels between each frame and the previous frame warped onto it.
-		Lower is more coherent. Each value averages 59 frame pairs of a 60-frame camera path at 1920 by 1080, over
-		the Bunny, Dragon, Teapot and Still life models. Per-model values are in
-		<a href="data/c4-hatching-comparison.md">data/c4-hatching-comparison.md</a>.
+		Lower is more coherent. Each value averages the accepted frame pairs of a 60-frame camera path at 1920 by
+		1080, over the Bunny, Dragon, Teapot and Still life models. The warp rejects pairs whose depth is
+		inconsistent, so Orbit, Turntable, Fly-by and Static contribute 59 pairs of 59 while Dolly in and out
+		contributes 27 to 39. Per-model values are in
+		<a href="data/c4-hatching-comparison.md">data/c4-hatching-comparison.md</a> and
+		<a href="data/c4-hatching-comparison.csv">data/c4-hatching-comparison.csv</a>.
 		</p>
 
 		<table>
-			<tr><th>Camera path</th><th class="n">Screen-space hatching</th><th class="n">Object-space hatching (TAM)</th><th class="n">TAM / screen</th></tr>
-			<tr><td>Orbit</td><td class="n">0.495</td><td class="n">0.084</td><td class="n">0.17</td></tr>
-			<tr><td>Turntable</td><td class="n">0.492</td><td class="n">0.082</td><td class="n">0.17</td></tr>
-			<tr><td>Fly-by</td><td class="n">0.506</td><td class="n">0.077</td><td class="n">0.15</td></tr>
-			<tr><td>Dolly in and out</td><td class="n">0.451</td><td class="n">0.144</td><td class="n">0.32</td></tr>
-			<tr><td>Static</td><td class="n">0.000</td><td class="n">0.000</td><td class="n"></td></tr>
+			<tr><th>Camera path</th><th class="n">Base</th><th class="n">Screen-space hatching</th><th class="n">Object-space hatching (TAM)</th><th class="n">TAM / screen</th></tr>
+			<tr><td>Orbit</td><td class="n">0.020</td><td class="n">0.495</td><td class="n">0.079</td><td class="n">0.16</td></tr>
+			<tr><td>Turntable</td><td class="n">0.021</td><td class="n">0.492</td><td class="n">0.076</td><td class="n">0.16</td></tr>
+			<tr><td>Fly-by</td><td class="n">0.011</td><td class="n">0.506</td><td class="n">0.073</td><td class="n">0.15</td></tr>
+			<tr><td>Dolly in and out</td><td class="n">0.073</td><td class="n">0.456</td><td class="n">0.134</td><td class="n">0.29</td></tr>
+			<tr><td>Static</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0.000</td><td class="n"></td></tr>
 		</table>
 
 		<p>
@@ -545,9 +552,10 @@
 		warping they land on paper roughly half the time, which is the shower-door effect expressed as a number.
 		Object-space hatching is about six times better on Orbit, Turntable and Fly-by, and what remains comes from
 		tone blending as the shading changes and from bilinear resampling in the warp. Dolly in and out is its hardest
-		path at a ratio of 0.32, because the GPU crosses mip levels as the distance changes and strokes from a finer
-		level fade in and out. Static returns exactly zero for every style, which is the check that the warp itself
-		introduces no error.
+		path at a ratio of 0.29, because the GPU crosses mip levels as the distance changes and strokes from a finer
+		level fade in and out. The Base column is the control: Lambert shading has no strokes, so the 0.011 to 0.073
+		it reports is residual warp error over the pixels dark enough to count. Static returns zero for every style,
+		which is the check that the warp itself introduces no error.
 		</p>
 
 		<h3>Line stability</h3>
@@ -581,28 +589,31 @@
 
 		<p>
 		1920 by 1080, 120 timed frames after 8 warm-up frames, lines off, on an AMD Radeon 780M through D3D11 with
-		vsync disabled. A one-pixel readback after each frame forces the GPU to finish before the timer stops.
-		Mean is over all ten models; the slowest configuration is always the 100,000-triangle Dragon. Full data in
+		vsync disabled. A one-pixel readback after each frame forces the GPU to finish before the timer stops. The
+		whole sweep was run three times on mains power and each figure is the middle of the three, because a laptop
+		integrated GPU varies by up to 20 percent between runs on the cheaper styles. Mean is over all ten models;
+		the slowest configuration is always the 100,000-triangle Dragon. Full data in
 		<a href="data/d4-performance.csv">data/d4-performance.csv</a>.
 		</p>
 
 		<table>
 			<tr><th>Style</th><th class="n">Mean frame time</th><th class="n">Slowest configuration</th><th class="n">Worst p95</th></tr>
-			<tr><td>Base (Lambert)</td><td class="n">2.26 ms</td><td class="n">272 fps</td><td class="n">4.50 ms</td></tr>
-			<tr><td>Toon</td><td class="n">2.22 ms</td><td class="n">281 fps</td><td class="n">4.10 ms</td></tr>
-			<tr><td>Hatching (screen space)</td><td class="n">2.21 ms</td><td class="n">284 fps</td><td class="n">4.00 ms</td></tr>
-			<tr><td>Hatching (object space, TAM)</td><td class="n">2.63 ms</td><td class="n">211 fps</td><td class="n">5.40 ms</td></tr>
-			<tr><td>Posterize</td><td class="n">2.43 ms</td><td class="n">266 fps</td><td class="n">4.40 ms</td></tr>
-			<tr><td>Watercolor</td><td class="n">4.52 ms</td><td class="n">166 fps</td><td class="n">6.90 ms</td></tr>
-			<tr><td>Kuwahara</td><td class="n">5.91 ms</td><td class="n">130 fps</td><td class="n">8.80 ms</td></tr>
-			<tr><td>Halftone (unfinished)</td><td class="n">2.22 ms</td><td class="n">281 fps</td><td class="n">4.10 ms</td></tr>
+			<tr><td>Base (Lambert)</td><td class="n">2.11 ms</td><td class="n">280 fps</td><td class="n">4.30 ms</td></tr>
+			<tr><td>Toon</td><td class="n">2.12 ms</td><td class="n">286 fps</td><td class="n">4.20 ms</td></tr>
+			<tr><td>Halftone (screen space)</td><td class="n">2.13 ms</td><td class="n">285 fps</td><td class="n">4.10 ms</td></tr>
+			<tr><td>Hatching (screen space)</td><td class="n">2.11 ms</td><td class="n">291 fps</td><td class="n">4.00 ms</td></tr>
+			<tr><td>Hatching (object space, TAM)</td><td class="n">2.57 ms</td><td class="n">214 fps</td><td class="n">5.40 ms</td></tr>
+			<tr><td>Posterize</td><td class="n">2.38 ms</td><td class="n">268 fps</td><td class="n">4.60 ms</td></tr>
+			<tr><td>Watercolor</td><td class="n">4.31 ms</td><td class="n">171 fps</td><td class="n">6.60 ms</td></tr>
+			<tr><td>Kuwahara</td><td class="n">5.09 ms</td><td class="n">158 fps</td><td class="n">7.50 ms</td></tr>
 		</table>
 
 		<p>
 		We met the 60 fps target from the proposal in all 80 style and model combinations, with the slowest sitting
-		at 130 fps and the worst single frame anywhere in the sweep at 8.80 ms, which is still half the 16.7 ms
-		budget. Object-space hatching costs 0.4 ms more than the screen-space version, and that is what buys the six-fold
-		coherence improvement.
+		at 158 fps and the worst single frame anywhere in the sweep at 7.50 ms, which is still under half the 16.7 ms
+		budget. Object-space hatching costs 0.46 ms more than the screen-space version, and that is what buys the
+		six-fold coherence improvement. Halftone lands on top of Base at 2.13 ms, since its dot test is one rotation,
+		one <code>fract</code> and one <code>smoothstep</code> per fragment.
 		</p>
 
 		<p>
@@ -611,18 +622,18 @@
 
 		<table>
 			<tr><th>Model</th><th class="n">Triangles</th><th class="n">Base style</th></tr>
-			<tr><td>Teapot</td><td class="n">2,464</td><td class="n">611 fps</td></tr>
-			<tr><td>Still life</td><td class="n">22,094</td><td class="n">525 fps</td></tr>
-			<tr><td>Max Planck</td><td class="n">50,801</td><td class="n">510 fps</td></tr>
-			<tr><td>Dragon</td><td class="n">100,000</td><td class="n">272 fps</td></tr>
-			<tr><td>Torus knot</td><td class="n">1,048,576</td><td class="n">281 fps</td></tr>
+			<tr><td>Teapot</td><td class="n">2,464</td><td class="n">638 fps</td></tr>
+			<tr><td>Still life</td><td class="n">22,094</td><td class="n">535 fps</td></tr>
+			<tr><td>Max Planck</td><td class="n">50,801</td><td class="n">531 fps</td></tr>
+			<tr><td>Dragon</td><td class="n">100,000</td><td class="n">280 fps</td></tr>
+			<tr><td>Torus knot</td><td class="n">1,048,576</td><td class="n">323 fps</td></tr>
 		</table>
 
 		<p>
-		The million-triangle torus knot renders faster than the 100,000-triangle Dragon. Across a 400-fold range
-		of triangle counts the frame rate varies by about a factor of two, and it tracks how much of the screen
-		the model covers rather than how many triangles it has, because every style pays per covered pixel through
-		the same chain of full-screen passes.
+		The million-triangle torus knot renders faster than the 100,000-triangle Dragon, 323 fps against 280. Across
+		a 400-fold range of triangle counts the frame rate varies by about a factor of two, and it tracks how much of
+		the screen the model covers rather than how many triangles it has, because every style pays per covered pixel
+		through the same chain of full-screen passes.
 		</p>
 
 		<h3>Comparison with published results</h3>

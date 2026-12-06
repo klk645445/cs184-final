@@ -4,9 +4,8 @@ Captured from the app itself, headless, on a real GPU:
 `ANGLE (AMD, AMD Radeon 780M Graphics, Direct3D11)`. 1024x1024, overlays hidden,
 10 warm-up frames before each capture so temporal styles have settled. Zero page errors.
 
-The tree captured was `origin/main` with `origin/track-b-toon:app/shaders/styles/toon.frag`
-overlaid, so Toon is the real shader and not main's placeholder. Halftone is still the
-B5 stub (`return 1.0 - tone`), so its images are not meaningful yet.
+The tree captured was `origin/main`. The halftone images were recaptured after the
+Track B merge (f3f490e), so every style here is its finished shader.
 
 Naming: `<model>__<style>[__<tag>].png`. Models: teapot, cow, sphere, bunny, still-life,
 max-planck, beast, dragon. Styles: base, toon, halftone, hatch-screen, hatch-tam,

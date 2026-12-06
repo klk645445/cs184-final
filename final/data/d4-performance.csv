@@ -1,0 +1,86 @@
+model,triangles,style,lines,mean_ms,p95_ms,fps
+Bunny,28576,Base (Lambert),Off,2.50,3.20,400.8
+Bunny,28576,Toon,Off,2.44,3.10,409.7
+Bunny,28576,Halftone (screen space),Off,2.48,3.20,403.9
+Bunny,28576,Hatching (screen space),Off,2.41,3.00,414.2
+Bunny,28576,"Hatching (object space, TAM)",Off,3.03,3.60,330.5
+Bunny,28576,Posterize,Off,2.77,3.50,361.6
+Bunny,28576,Kuwahara (painted),Off,5.44,7.50,183.8
+Bunny,28576,Watercolor,Off,5.04,6.60,198.2
+Dragon,100000,Base (Lambert),Off,3.57,4.30,280.4
+Dragon,100000,Toon,Off,3.50,4.20,285.9
+Dragon,100000,Halftone (screen space),Off,3.51,4.10,285.1
+Dragon,100000,Hatching (screen space),Off,3.43,4.00,291.5
+Dragon,100000,"Hatching (object space, TAM)",Off,4.68,5.40,213.8
+Dragon,100000,Posterize,Off,3.73,4.60,268.5
+Dragon,100000,Kuwahara (painted),Off,6.32,7.10,158.3
+Dragon,100000,Watercolor,Off,5.84,6.50,171.3
+Max Planck,50801,Base (Lambert),Off,1.88,2.40,531.4
+Max Planck,50801,Toon,Off,1.97,2.50,507.8
+Max Planck,50801,Halftone (screen space),Off,1.94,2.50,516.8
+Max Planck,50801,Hatching (screen space),Off,1.91,2.40,522.6
+Max Planck,50801,"Hatching (object space, TAM)",Off,2.33,2.90,428.7
+Max Planck,50801,Posterize,Off,2.18,2.80,458.2
+Max Planck,50801,Kuwahara (painted),Off,4.88,6.90,204.8
+Max Planck,50801,Watercolor,Off,4.07,5.10,245.8
+Beast,64618,Base (Lambert),Off,1.69,2.20,591.7
+Beast,64618,Toon,Off,1.70,2.10,589.4
+Beast,64618,Halftone (screen space),Off,1.71,2.30,585.9
+Beast,64618,Hatching (screen space),Off,1.74,2.30,576.4
+Beast,64618,"Hatching (object space, TAM)",Off,1.94,2.40,514.8
+Beast,64618,Posterize,Off,2.04,2.70,489.8
+Beast,64618,Kuwahara (painted),Off,4.70,6.40,212.9
+Beast,64618,Watercolor,Off,3.86,4.60,258.8
+Cow,5856,Base (Lambert),Off,1.61,2.10,619.8
+Cow,5856,Toon,Off,1.71,2.30,585.7
+Cow,5856,Halftone (screen space),Off,1.72,2.20,581.4
+Cow,5856,Hatching (screen space),Off,1.72,2.30,580.0
+Cow,5856,"Hatching (object space, TAM)",Off,2.06,2.60,485.0
+Cow,5856,Posterize,Off,2.01,2.60,496.9
+Cow,5856,Kuwahara (painted),Off,4.75,6.50,210.6
+Cow,5856,Watercolor,Off,3.90,4.80,256.7
+Teapot,2464,Base (Lambert),Off,1.57,2.10,638.3
+Teapot,2464,Toon,Off,1.61,2.30,619.8
+Teapot,2464,Halftone (screen space),Off,1.63,2.30,614.1
+Teapot,2464,Hatching (screen space),Off,1.64,2.20,608.8
+Teapot,2464,"Hatching (object space, TAM)",Off,1.88,2.40,531.2
+Teapot,2464,Posterize,Off,1.96,2.50,510.9
+Teapot,2464,Kuwahara (painted),Off,4.84,6.90,206.8
+Teapot,2464,Watercolor,Off,3.75,4.60,266.3
+Sphere,16128,Base (Lambert),Off,1.64,2.10,608.2
+Sphere,16128,Toon,Off,1.71,2.30,584.8
+Sphere,16128,Halftone (screen space),Off,1.72,2.30,582.2
+Sphere,16128,Hatching (screen space),Off,1.72,2.20,581.7
+Sphere,16128,"Hatching (object space, TAM)",Off,2.08,2.60,480.0
+Sphere,16128,Posterize,Off,2.00,2.70,500.4
+Sphere,16128,Kuwahara (painted),Off,4.82,7.00,207.4
+Sphere,16128,Watercolor,Off,3.87,5.00,258.2
+Torus knot,16384,Base (Lambert),Off,1.71,2.30,585.1
+Torus knot,16384,Toon,Off,1.75,2.30,572.2
+Torus knot,16384,Halftone (screen space),Off,1.79,2.40,560.0
+Torus knot,16384,Hatching (screen space),Off,1.75,2.30,570.6
+Torus knot,16384,"Hatching (object space, TAM)",Off,2.16,2.70,462.4
+Torus knot,16384,Posterize,Off,2.07,2.80,483.5
+Torus knot,16384,Kuwahara (painted),Off,4.77,6.70,209.6
+Torus knot,16384,Watercolor,Off,3.96,5.00,252.4
+Still life,22094,Base (Lambert),Off,1.87,2.50,535.5
+Still life,22094,Toon,Off,1.86,2.60,536.9
+Still life,22094,Halftone (screen space),Off,1.85,2.30,539.8
+Still life,22094,Hatching (screen space),Off,1.86,2.40,538.6
+Still life,22094,"Hatching (object space, TAM)",Off,2.33,3.10,428.6
+Still life,22094,Posterize,Off,2.12,2.70,472.4
+Still life,22094,Kuwahara (painted),Off,5.05,7.40,197.8
+Still life,22094,Watercolor,Off,3.99,4.80,250.7
+"Torus knot, 1M triangles",1048576,Base (Lambert),Off,3.10,3.80,322.9
+"Torus knot, 1M triangles",1048576,Toon,Off,2.96,3.80,338.1
+"Torus knot, 1M triangles",1048576,Halftone (screen space),Off,2.98,3.70,335.5
+"Torus knot, 1M triangles",1048576,Hatching (screen space),Off,2.94,3.70,340.7
+"Torus knot, 1M triangles",1048576,"Hatching (object space, TAM)",Off,3.21,3.90,311.4
+"Torus knot, 1M triangles",1048576,Posterize,Off,2.89,3.70,345.5
+"Torus knot, 1M triangles",1048576,Kuwahara (painted),Off,5.29,6.30,189.2
+"Torus knot, 1M triangles",1048576,Watercolor,Off,4.80,5.90,208.4
+Bunny,28576,Base (Lambert),Depth edges,2.68,3.20,372.9
+Bunny,28576,Base (Lambert),Normal edges,2.73,3.30,366.3
+Bunny,28576,Base (Lambert),Depth + normal edges,2.82,3.40,355.1
+Bunny,28576,Base (Lambert),Inverted hull,2.83,3.50,352.8
+Bunny,28576,Base (Lambert),Inverted hull + normal edges,2.96,3.50,337.7

@@ -2,3 +2,7 @@
 node_modules/
 *.csv
 *.webm
+
+# measurement output the report links to
+!final/data/*.csv
+!docs/results/*.csv
