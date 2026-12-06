@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Inkwell Final Report</title>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+		<style>
+			body {
+				font-family: 'Inter', sans-serif;
+				background: #fff;
+				color: #111;
+				line-height: 1.5;
+			}
+
+			.container {
+				margin: 0 auto;
+				padding: 60px 20%;
+			}
+
+			h1 {
+				text-align: center;
+				margin-bottom: 4px;
+			}
+
+			.subtitle {
+				text-align: center;
+				color: #555;
+			}
+
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				margin: 8px 0;
+			}
+
+			th, td {
+				border: 1px solid #ccc;
+				padding: 6px 10px;
+				text-align: left;
+				vertical-align: top;
+			}
+
+			th {
+				background: #f3f3f3;
+			}
+
+			.grid {
+				display: grid;
+				gap: 10px;
+				margin: 12px 0;
+			}
+
+			.grid.four {
+				grid-template-columns: repeat(4, 1fr);
+			}
+
+			.grid.three {
+				grid-template-columns: repeat(3, 1fr);
+			}
+
+			.grid.two {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			figure {
+				margin: 0;
+				break-inside: avoid;
+			}
+
+			figure img, figure video {
+				width: 100%;
+				display: block;
+				border: 1px solid #ddd;
+			}
+
+			figcaption {
+				font-size: 0.8em;
+				color: #555;
+				margin-top: 3px;
+			}
+
+			/* Placeholder text still to be written. Remove the class once the text is final. */
+			.todo {
+				background: #fff3a0;
+			}
+
+			/* Placeholder for a missing image */
+			.slot {
+				aspect-ratio: 4 / 3;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				padding: 6px;
+				border: 1px dashed #bbb;
+				background: #fafafa;
+				color: #888;
+				font-size: 0.8em;
+			}
+
+			@media screen and (max-width: 800px) {
+				.container {
+					padding: 30px 16px;
+				}
+
+				.grid.four, .grid.three {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+
+			@media print {
+				body {
+					font-size: 9.5pt;
+					line-height: 1.35;
+				}
+
+				.container {
+					padding: 0;
+				}
+
+				h2 {
+					font-size: 13pt;
+					margin: 10px 0 4px;
+				}
+
+				h3 {
+					font-size: 11pt;
+					margin: 8px 0 3px;
+				}
+
+				p, ul {
+					margin: 4px 0;
+				}
+
+				.grid {
+					gap: 6px;
+					margin: 6px 0;
+				}
+
+				th, td {
+					padding: 3px 8px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!--
+		HOW TO FILL THIS IN
+		- Each section says who owns it. Write only in your own sections, so merges do not conflict.
+		- Yellow text (class="todo") is a placeholder. Replace it, then remove the class.
+		- Grey dashed boxes (class="slot") are image placeholders. Replace each with
+		    <figure><img src="images/<file>.png" alt="..."><figcaption>...</figcaption></figure>
+		  and put the image in final/images/ (prefix the file name with your track, e.g. c_tam_close.png).
+		- The course asks for about 2 to 3 printed pages, so keep each track's part to a few short paragraphs.
+		- Every section should make clear what came from the starter code or references and what we built.
+		- Before submitting, print to PDF (Safari: File > Print > Save as PDF) and check that no yellow is left.
+		-->
+		<div class="container">
+		<h1>Inkwell</h1>
+		<div class="subtitle">Real-Time Stylized Rendering with Temporally Coherent Strokes</div>
+		<div class="subtitle">CS184/284A Fall 2026 Final Project Report</div>
+
+		<br>
+
+		Team members: Kway Ler Koon, Alex Siek Min Ping, Lena Mohammed Alabdulwahab, Rakesh Mehta
+		<br>
+		Final webpage: <a href="https://klk645445.github.io/cs184-final/final/">klk645445.github.io/cs184-final/final</a>
+		<br>
+		Slides: <a class="todo" href="#">link to the final slides</a>
+		<br>
+		Video: <a class="todo" href="#">link to the final video (unlisted YouTube or Berkeley Google Drive)</a>
+		<br>
+		Live demo: <a href="https://klk645445.github.io/cs184-final/app/">klk645445.github.io/cs184-final/app</a>
+		<br>
+		Code: <a href="https://github.com/klk645445/cs184-final">github.com/klk645445/cs184-final</a>
+
+		<!-- Teaser: the course asks for a small clip or gif of our output for the showcase -->
+		<div class="grid two">
+			<div class="slot">Teaser gif or short clip of several styles on a moving model (everyone)</div>
+			<div class="slot">Teaser still, e.g. the same model in four styles side by side (everyone)</div>
+		</div>
+
+		<!-- ============================================================ -->
+		<h2>Abstract</h2>
+		<!-- Owner: everyone. One paragraph that summarizes the whole project and its main result. -->
+		<p class="todo">
+		One paragraph. What Inkwell is (a real-time non-photorealistic renderer in the browser), which style families it
+		has, the shared pipeline, and our main measured result (for example how much object-space hatching reduces flicker
+		compared to screen-space hatching, and which styles run at 60 fps at 1920×1080).
+		</p>
+
+		<!-- ============================================================ -->
+		<h2>Technical approach</h2>
+
+		<h3>Starting point and overview</h3>
+		<!-- Owner: Rakesh (pipeline owner). Say clearly what we started from and what we wrote ourselves. -->
+		<p class="todo">
+		What we started from (three.js for the WebGL context, model loading and camera controls) and what we built on top of
+		it. The shared pipeline in order: G-buffer pass (normals, depth, albedo, lighting terms, UVs, motion vectors),
+		surface style, image-space passes, line pass, output. How styles and lines are combined, and how the measurement
+		harness and camera paths work.
+		</p>
+		<div class="grid two">
+			<div class="slot">Pipeline diagram (Rakesh)</div>
+			<div class="slot">G-buffer debug views, e.g. normals, depth and motion vectors (Rakesh)</div>
+		</div>
+
+		<h3>Lines and reprojection (Rakesh)</h3>
+		<p class="todo">
+		Depth and normal edge detection, inverted-hull outlines, and the comparison between them. The A5 warp that
+		reprojects the previous frame with the motion vectors and rejects disoccluded pixels, which all temporal metrics
+		use. What differs from the references.
+		</p>
+
+		<h3>Toon shading and halftone (Lena)</h3>
+		<p class="todo">
+		Quantized lighting bands, color ramps, rim light and thresholded specular. Halftone dots whose size follows the
+		tone. The stroke-scale metric. What differs from the references.
+		</p>
+
+		<h3>Hatching (Ler Koon)</h3>
+		<p class="todo">
+		Screen-space hatching as the baseline. The tonal art map after Praun et al. (nesting in tone and in resolution, best
+		of several candidate strokes, hand-built mipmaps down to a 1024×1024 finest level), triplanar object-space mapping,
+		blending between neighbouring tones, and close-up sharpening. The temporal coherence metric (C4). What differs from
+		Praun et al.
+		</p>
+
+		<h3>Painterly styles (Alex)</h3>
+		<p class="todo">
+		Posterization to a fixed palette, the Kuwahara filter and watercolor with paper texture and darkened edges. The
+		performance measurement. What differs from the references.
+		</p>
+
+		<h3>Problems encountered</h3>
+		<!-- Owner: each person adds one or two bullets for their track. -->
+		<ul>
+			<li class="todo">Lines (Rakesh): a problem and how it was solved.</li>
+			<li class="todo">Toon and halftone (Lena): a problem and how it was solved.</li>
+			<li class="todo">Hatching (Ler Koon): a problem and how it was solved, e.g. blurry strokes in close-ups and
+				the fix with a finer TAM level and magnification sharpening.</li>
+			<li class="todo">Painterly (Alex): a problem and how it was solved.</li>
+		</ul>
+
+		<h3>Lessons learned</h3>
+		<!-- Owner: everyone. Two to four bullets for the whole team. -->
+		<ul>
+			<li class="todo">Lesson.</li>
+			<li class="todo">Lesson.</li>
+		</ul>
+
+		<!-- ============================================================ -->
+		<h2>Results</h2>
+
+		<h3>Styles</h3>
+		<!-- Owner: each track fills its own images. Use the same model and camera across tracks where possible. -->
+		<div class="grid four">
+			<div class="slot">Depth and normal lines (Rakesh)</div>
+			<div class="slot">Inverted-hull outlines (Rakesh)</div>
+			<div class="slot">Toon shading with lines (Lena)</div>
+			<div class="slot">Halftone (Lena)</div>
+			<div class="slot">Screen-space hatching (Ler Koon)</div>
+			<div class="slot">Object-space hatching with the TAM (Ler Koon)</div>
+			<div class="slot">Posterize or Kuwahara (Alex)</div>
+			<div class="slot">Watercolor (Alex)</div>
+		</div>
+
+		<h3>Performance (Alex)</h3>
+		<p class="todo">Frame rate of each style at 1920×1080, and on which machine.</p>
+		<table>
+			<tr><th>Style</th><th>Model (triangles)</th><th>Mean frame time (ms)</th><th>95th percentile (ms)</th><th>fps</th></tr>
+			<tr class="todo"><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+		</table>
+
+		<h3>Temporal coherence (Ler Koon)</h3>
+		<p class="todo">
+		Mean luminance difference in stroke regions between the warped previous frame and the current frame, at 1920×1080
+		over 60 frames, averaged over four models (lower is better). Results are in docs/results/c4-hatching-comparison.md.
+		</p>
+		<table>
+			<tr><th>Camera path</th><th>Screen-space</th><th>Object-space (TAM)</th><th>TAM / screen-space</th></tr>
+			<tr class="todo"><td>Orbit</td><td>…</td><td>…</td><td>…</td></tr>
+			<tr class="todo"><td>Turntable</td><td>…</td><td>…</td><td>…</td></tr>
+			<tr class="todo"><td>Dolly in and out</td><td>…</td><td>…</td><td>…</td></tr>
+			<tr class="todo"><td>Fly-by</td><td>…</td><td>…</td><td>…</td></tr>
+		</table>
+		<div class="grid four">
+			<div class="slot">Screen space, close (Ler Koon)</div>
+			<div class="slot">Screen space, far (Ler Koon)</div>
+			<div class="slot">Object space, close (Ler Koon)</div>
+			<div class="slot">Object space, far (Ler Koon)</div>
+		</div>
+
+		<h3>Stroke scale (Lena)</h3>
+		<p class="todo">Average stroke spacing in pixels as the camera dollies in and out, for each style.</p>
+		<table>
+			<tr><th>Style</th><th>Min spacing (px)</th><th>Max spacing (px)</th><th>Max / min</th></tr>
+			<tr class="todo"><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+		</table>
+
+		<h3>Line stability (Rakesh)</h3>
+		<p class="todo">Fraction of line pixels that appear or disappear between warped consecutive frames, per method.</p>
+		<table>
+			<tr><th>Line method</th><th>Bunny</th><th>Dragon</th><th>Teapot</th><th>Still life</th></tr>
+			<tr class="todo"><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+		</table>
+
+		<h3>Answers to our questions</h3>
+		<!-- Owner: everyone. One or two sentences each, backed by the tables above. -->
+		<ul>
+			<li><b>Which effects run at interactive frame rates in a browser?</b> <span class="todo">Answer.</span></li>
+			<li><b>How much does object-space texturing reduce flicker, and at what cost?</b> <span class="todo">Answer.</span></li>
+			<li><b>Which line detection method gives the cleanest lines?</b> <span class="todo">Answer.</span></li>
+		</ul>
+
+		<!-- ============================================================ -->
+		<h2>References</h2>
+		<!-- Owner: each person adds the references for their track. -->
+		<ul>
+			<li>Praun, E., Hoppe, H., Webb, M. and Finkelstein, A. 2001. Real-Time Hatching. In <i>Proceedings of SIGGRAPH
+				2001</i>, 581–586.</li>
+			<li>three.js, <a href="https://threejs.org">threejs.org</a>.</li>
+			<li>The Stanford 3D Scanning Repository, <a href="https://graphics.stanford.edu/data/3Dscanrep/">graphics.stanford.edu/data/3Dscanrep</a>.</li>
+			<li class="todo">Lines references (Rakesh).</li>
+			<li class="todo">Toon and halftone references (Lena).</li>
+			<li class="todo">Painterly references (Alex).</li>
+		</ul>
+
+		<!-- ============================================================ -->
+		<h2>Contributions</h2>
+		<!-- Owner: each person writes their own row. -->
+		<table>
+			<tr><th>Member</th><th>Contributions</th></tr>
+			<tr><td>Rakesh Mehta</td><td class="todo">Track A: G-buffer pipeline, motion vectors, lines, reprojection,
+				line stability metric, and shared work (report, video, slides).</td></tr>
+			<tr><td>Lena Mohammed Alabdulwahab</td><td class="todo">Track B: toon shading, halftone, stroke scale metric, and
+				shared work.</td></tr>
+			<tr><td>Kway Ler Koon</td><td class="todo">Track C: screen-space hatching, tonal art map, object-space hatching,
+				temporal coherence metric and hatching comparison, and shared work.</td></tr>
+			<tr><td>Alex Siek Min Ping</td><td class="todo">Track D: posterization, Kuwahara filter, watercolor, performance
+				measurement, and shared work.</td></tr>
+		</table>
+		</div>
+	</body>
+</html>
