@@ -11,65 +11,124 @@ export function strokeSpacing(frame) {
 	// pixels (frame.depth == 0). Walk along every row (and every column, since hatching can be at
 	// any angle) and record the distance between the starts of consecutive ink runs. Return the
 	// mean (or median, which is more robust) distance.
-	const { width, height, color, depth} = frame;
-	const distances = [];
+	
+	const { width, height, color, depth } = frame;
+    const distances = [];
+    const threshold = 0.5;
 
-	//classify
-	const isInk = (x, y) => {
-		const i =  y*width+ x ;
+    const scan = (length, getIndex) => {
+        let previousStart = -1;
+        let wasInk = false;
+        let lastVisible = false;
 
-		//ignore bkgrnd pixels 
-		if (depth[i] <= 0) return false;
+        for (let pos = 0; pos < length; pos++) {
+            const i = getIndex(pos);
+            const visible = depth[i] > 0;
 
-		return lumaAt(VideoColorSpace, i) < 0.5;
-	};
+            // Never measure across background regions.
+            if (!visible) {
+                previousStart = -1;
+                wasInk = false;
+                lastVisible = false;
+                continue;
+            }
+
+            const ink = lumaAt(color, i) < threshold;
+
+            if (ink && !wasInk) {
+                if (previousStart >= 0 && lastVisible) {
+                    distances.push(pos - previousStart);
+                }
+                previousStart = pos;
+            }
+
+            wasInk = ink;
+            lastVisible = true;
+        }
+    };
+
+    for (let y = 0; y < height; y++) {
+        scan(width, x => y * width + x);
+    }
+
+    for (let x = 0; x < width; x++) {
+        scan(height, y => y * width + x);
+    }
+
+    if (distances.length === 0) {
+        console.warn("B6: no measurable ink-run pairs found");
+        return NaN;
+    }
+
+    const sum = distances.reduce((a, b) => a + b, 0);
+    const average = sum / distances.length;
 
 
-	//scan every row
-	for (let y=0; y< height; y++) {
-		let previousStart = -1; 
-		let wasInk = false;
+    return average;
+	
+	
+	
+	
+	
+	// const { width, height, color, depth} = frame;
+	// const distances = [];
 
-		for (let x=0; x<width; x++) {
-			const ink = isInk(x, y);
+	// //classify
+	// const isInk = (x, y) => {
+	// 	const i =  y*width+ x ;
 
-			// detect the begin
-			if (ink && !wasInk) {
-				if (previousStart !== -1) {
-					distances.push(x - previousStart);
-				}
-				previousStart = x;
+	// 	//ignore bkgrnd pixels 
+	// 	if (depth[i] <= 0) return false;
+
+	// 	return lumaAt(VideoColorSpace, i) < 0.5;
+	// };
+
+
+	// //scan every row
+	// for (let y=0; y< height; y++) {
+	// 	let previousStart = -1; 
+	// 	let wasInk = false;
+
+	// 	for (let x=0; x<width; x++) {
+	// 		const ink = isInk(x, y);
+
+	// 		// detect the begin
+	// 		if (ink && !wasInk) {
+	// 			if (previousStart !== -1) {
+	// 				distances.push(x - previousStart);
+	// 			}
+	// 			previousStart = x;
 		
-			}
+	// 		}
 
-			wasInk = ink;
-		}
-	}
+	// 		wasInk = ink;
+	// 	}
+	// }
 
-	//scan every col
-	for (let x=0; x< height; x++) {
-		let previousStart = -1; 
-		let wasInk = false;
+	// //scan every col
+	// for (let x=0; x< height; x++) {
+	// 	let previousStart = -1; 
+	// 	let wasInk = false;
 
-		for (let y=0; y<height; y++) {
-			const ink = isInk(x, y);
+	// 	for (let y=0; y<height; y++) {
+	// 		const ink = isInk(x, y);
 
-			// detect the begin
-			if (ink && !wasInk) {
-				if (previousStart !== -1) {
-					distances.push(y - previousStart);
-				}
-				previousStart = y;
+	// 		// detect the begin
+	// 		if (ink && !wasInk) {
+	// 			if (previousStart !== -1) {
+	// 				distances.push(y - previousStart);
+	// 			}
+	// 			previousStart = y;
 		
-			}
+	// 		}
 
-			wasInk = ink;
-		}
-	}
+	// 		wasInk = ink;
+	// 	}
+	// }
 
-	if (distances.length === 0) return NaN;
+	// if (distances.length === 0) return NaN;
 
-	const total = distances.reduce((sum, distance) => sum + distance, 0);
+	// const total = distances.reduce((sum, distance) => sum + distance, 0);
 
-	return total / distances.length;
+	// return total / distances.length;
 }
