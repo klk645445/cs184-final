@@ -298,6 +298,31 @@
 		rather than a smooth falloff, which produces the flat blob that reads as painted rather than as plastic.
 		</p>
 
+		
+		<h3>Halftone and stroke scale</h3>
+
+		<p>
+			Screen-space halftone rendering replaces continuous shading with a regular grid
+			of ink dots. We rotate the fragment coordinates by an adjustable grid angle and
+			divide them into cells using <code>fract</code>. Each dot's radius is determined
+			by the surface's diffuse tone: darker regions produce larger dots, while brighter
+			regions produce smaller ones. We calculate the radius from the desired ink
+			coverage using the circle-area formula, and use <code>fwidth</code> and
+			<code>smoothstep</code> to antialias the dot boundaries. Both dot spacing and
+			grid angle can be adjusted interactively.
+		</p>
+
+		<p>
+			To evaluate stroke-scale consistency, we implemented a measurement function
+			that analyzes captured frames. It uses pixel luminance to distinguish ink
+			from paper and the depth buffer to exclude background pixels. The algorithm
+			scans image rows and columns, detects the starts of consecutive ink runs,
+			and calculates their average spacing in pixels. This allows us to measure
+			how consistently screen-space patterns maintain their spacing as the camera
+			moves toward or away from the model.
+		</p>
+
+
 		<h3>Hatching</h3>
 
 		<p>
@@ -391,6 +416,14 @@
 		thin features, so the filter is doing what it was written to do and the input simply does not exercise it.
 		</p>
 
+		<p>
+		Our stroke-scale metric initially returned <code>NaN</code> for every frame.
+		After fixing a JavaScript caching issue, we inspected the captured pixel data
+		and found that the measurement needed better handling of background regions.
+		We revised the ink-run detection and verified that it produced valid spacing
+		measurements across all 60 frames of the dolly camera path.
+		</p>
+
 		<h3>Lessons learned</h3>
 
 		<p>
@@ -461,6 +494,33 @@
 			<figure><img src="images/dolly_tam_far.png" alt="Object space, far"><figcaption>Object space, far</figcaption></figure>
 			<figure><img src="images/dolly_tam_near.png" alt="Object space, near"><figcaption>Object space, near. More strokes appear as the surface grows, and each stays about the same width on screen.</figcaption></figure>
 		</div>
+
+
+		<p>
+			We measured halftone stroke spacing over 60-frame dolly camera paths at
+			972 &times; 775 resolution. With a grid angle of 0&deg;, configured
+			dot spacings of 10 and 20 pixels produced average measured ink-run
+			spacings of 14.70 and 26.14 pixels, respectively.
+			Spacing remained relatively stable during camera movement, although
+			missed or merged dots caused the metric to overestimate the underlying
+			grid spacing.
+		</p>
+
+		<table>
+			<tr>
+				<th>Configured dot spacing</th>
+				<th class="n">Measured average</th>
+			</tr>
+			<tr>
+				<td>10 px</td>
+				<td class="n">14.70 px</td>
+			</tr>
+			<tr>
+				<td>20 px</td>
+				<td class="n">26.14 px</td>
+			</tr>
+		</table>
+
 
 		<h3>Temporal coherence</h3>
 
@@ -621,15 +681,15 @@
 
 		<h3>What we did not finish</h3>
 
+		
 		<p>
-		Halftone dots are specified and wired into the pipeline but the shader still returns the inverted tone
-		instead of a dot pattern, so the style renders as a smooth grey inversion. Stroke scale, the metric that
-		would have measured average stroke spacing in pixels across a dolly, is unimplemented, so the near and far
-		comparison above is shown visually rather than as a number. Of the aspirational goals in the proposal we
-		attempted none: no stippling, no object-space halftone, no suggestive contours, no style blending and no
-		short film. The toon shading colour ramp quantizes the already-quantized band value a second time, which
-		leaves some ramp slots unused at band counts above five; the default of three bands is unaffected.
+			Of the aspirational goals in the proposal, we did not implement stippling,
+			object-space halftone, suggestive contours, style blending, or the short film.
+			The toon shading colour ramp quantizes the already-quantized band value
+			a second time, leaving some ramp slots unused at band counts above five;
+			the default of three bands is unaffected.
 		</p>
+
 
 		<h2>References</h2>
 
@@ -659,10 +719,15 @@
 		</p>
 
 		<p>
-		<b>Lena Mohammed Alabdulwahab</b> built the toon shading family: band quantization of the diffuse term,
-		the colour ramp path with ramp generation, the hard-edged rim light masked to the lit side, and the
-		thresholded Blinn-Phong highlight. The halftone style and the stroke scale metric also belong to this track,
-		and both are listed above as unfinished.
+		<b>Lena Mohammed Alabdulwahab</b> implemented Track B, covering toon
+		shading, screen-space halftone rendering, and stroke-scale measurement.
+		The toon shader includes quantized diffuse lighting bands, customizable
+		colour ramps, hard-edged rim lighting based on surface and viewing
+		directions, and thresholded Blinn-Phong specular highlights. The halftone
+		shader uses a rotated screen-space grid of antialiased dots whose size
+		varies with surface brightness. She also implemented the stroke-scale
+		metric, which measures average spacing between detected ink runs along
+		image rows and columns, and evaluated it over controlled dolly camera paths.
 		</p>
 
 		<p>
