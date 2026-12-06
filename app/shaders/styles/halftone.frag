@@ -17,7 +17,31 @@ float halftone(vec2 fragCoord, float tone) {
 	// (cells are uDotSpacing pixels wide), and cover the pixel with ink if it is inside a dot
 	// around that center. Choose the dot radius from the tone so that the fraction of the cell
 	// covered by ink is about (1 - tone). Antialias the dot edge with fwidth.
-	return 1.0 - tone;
+	
+	//Rotate
+	float angle = radians(uAngle);
+	float c = cos(angle);
+	float s = sin(angle);
+
+	vec2 rotated = vec2( c*fragCoord.x-s*fragCoord.y, s*fragCoord.x+c*fragCoord.y);
+	
+	//find pos 
+	float spacing = max(uDotSpacing, 1.0);
+	vec2 cell = fract(rotated / spacing) - 0.5;
+	vec2 localPos = cell * spacing;
+
+	//larger in darker areas
+	float darkness = clamp(1.0 - tone, 0.0, 1.0);
+	float radius = spacing *sqrt(darkness/3.141592653589793238462);
+
+	//dist from center
+	float dist = length(localPos);
+
+	//smooth out dots
+	float aa = max(fwidth(dist), 0.0001);
+	float ink = 1.0 - smoothstep(radius - aa, radius + aa, dist);
+
+	return ink;
 }
 
 void main() {
