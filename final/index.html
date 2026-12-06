@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Inkwell Final Report</title>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+		<style>
+			body {
+				font-family: 'Inter', sans-serif;
+				background: #fff;
+				color: #111;
+				line-height: 1.5;
+			}
+
+			.container {
+				margin: 0 auto;
+				padding: 60px 20%;
+			}
+
+			h1 {
+				text-align: center;
+				margin-bottom: 4px;
+			}
+
+			.subtitle {
+				text-align: center;
+				color: #555;
+			}
+
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				margin: 10px 0;
+			}
+
+			th, td {
+				border: 1px solid #ccc;
+				padding: 6px 10px;
+				text-align: left;
+				vertical-align: top;
+			}
+
+			th {
+				background: #f3f3f3;
+			}
+
+			td.n, th.n {
+				text-align: right;
+			}
+
+			.grid {
+				display: grid;
+				gap: 10px;
+				margin: 12px 0;
+			}
+
+			.grid.four {
+				grid-template-columns: repeat(4, 1fr);
+			}
+
+			.grid.three {
+				grid-template-columns: repeat(3, 1fr);
+			}
+
+			.grid.two {
+				grid-template-columns: repeat(2, 1fr);
+			}
+
+			figure {
+				margin: 0;
+				break-inside: avoid;
+			}
+
+			figure img, figure video {
+				width: 100%;
+				display: block;
+				border: 1px solid #ddd;
+			}
+
+			figcaption {
+				font-size: 0.8em;
+				color: #555;
+				margin-top: 3px;
+			}
+
+			code {
+				font-size: 0.9em;
+				background: #f3f3f3;
+				padding: 0 3px;
+			}
+
+			.note {
+				background: #fff3a0;
+				padding: 2px 4px;
+			}
+
+			.print-only {
+				display: none;
+			}
+
+			/* comparison grids mix paper-figure aspect ratios with our square renders,
+			   so give every image the same box and let it letterbox inside */
+			.grid.compare figure img {
+				height: 200px;
+				object-fit: contain;
+				background: #fcfbf8;
+			}
+
+			@media screen and (max-width: 800px) {
+				.container {
+					padding: 30px 16px;
+				}
+
+				.grid.four, .grid.three {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+
+			@media print {
+				body {
+					font-size: 9pt;
+					line-height: 1.3;
+				}
+
+				.container {
+					padding: 0;
+				}
+
+				h2 {
+					font-size: 12.5pt;
+					margin: 10px 0 4px;
+				}
+
+				h3 {
+					font-size: 10.5pt;
+					margin: 8px 0 3px;
+				}
+
+				p, ul {
+					margin: 4px 0;
+				}
+
+				.grid {
+					gap: 6px;
+					margin: 6px 0;
+				}
+
+				th, td {
+					padding: 2px 6px;
+				}
+
+				table {
+					margin: 6px 0;
+				}
+
+				figure, table {
+					break-inside: avoid;
+				}
+
+				.print-only {
+					display: block;
+				}
+
+				video {
+					display: none;
+				}
+
+				.grid.four figure img {
+					max-height: 1.15in;
+					width: auto;
+					margin: 0 auto;
+				}
+
+				.grid.three figure img {
+					max-height: 1.5in;
+					width: auto;
+					margin: 0 auto;
+				}
+
+				.grid.two figure img {
+					max-height: 1.9in;
+					width: auto;
+					margin: 0 auto;
+				}
+
+				.grid.compare figure img {
+					height: 1.35in;
+					max-height: 1.35in;
+					width: 100%;
+				}
+
+				figcaption {
+					font-size: 7.5pt;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+
+		<h1>Inkwell</h1>
+		<div class="subtitle">Real-Time Stylized Rendering with Temporally Coherent Strokes</div>
+		<div class="subtitle">CS184/284A Fall 2026 Final Project Report</div>
+
+		<br>
+
+		Team members: Kway Ler Koon, Alex Siek Min Ping, Lena Mohammed Alabdulwahab, Rakesh Mehta
+		<br>
+		Final report: <a href="https://klk645445.github.io/cs184-final/final">klk645445.github.io/cs184-final/final</a>
+		<br>
+		Live demo: <a href="https://klk645445.github.io/cs184-final/app">klk645445.github.io/cs184-final/app</a>
+		<br>
+		GitHub repository: <a href="https://github.com/klk645445/cs184-final">github.com/klk645445/cs184-final</a>
+		<br>
+		Slides: <span class="note">TODO add link</span>
+		<br>
+		Video: <span class="note">TODO add link</span>
+		<br>
+		Proposal: <a href="https://klk645445.github.io/cs184-final">klk645445.github.io/cs184-final</a>
+		&middot;
+		Milestone: <a href="https://klk645445.github.io/cs184-final/milestone">klk645445.github.io/cs184-final/milestone</a>
+
+		<h2>Abstract</h2>
+
+		<p>
+		Inkwell is a real-time non-photorealistic renderer that runs in a browser and draws any triangle mesh in
+		eight hand-made styles: flat toon bands, ink outlines, screen-space hatching, object-space hatching with
+		tonal art maps, halftone dots, posterization, a Kuwahara painted look and watercolor. All eight sit on one
+		shared pipeline that writes normals, depth, albedo, lighting terms, mesh UVs and screen-space motion
+		vectors in a single geometry pass, so any style can be drawn with any line mode. What we spent most of our
+		effort on is temporal coherence: whether strokes stay attached to the surface when the camera moves,
+		instead of sliding across the image like a pattern printed on a shower door. We measured that property
+		rather than judging it by eye. Warping each frame onto the next with our own motion vectors and comparing
+		stroke pixels, object-space hatching comes out about six times more coherent than the screen-space version
+		on orbiting camera paths, and it costs 0.4 ms per frame to get there. Every style holds above 130 frames
+		per second at 1920 by 1080 on an AMD Radeon 780M, across meshes from 2,464 to 1,048,576 triangles.
+		</p>
+
+		<h2>Technical approach</h2>
+
+		<h3>Where we started and what is ours</h3>
+
+		<p>
+		We began from an empty three.js project. three.js loads the meshes, runs the orbit camera and sets up the
+		WebGL 2 context. Everything that makes an image look drawn is ours. Every shader in the repository is
+		written by us as a <code>RawShaderMaterial</code>, and we used none of the stylization that three.js
+		already ships: no <code>MeshToonMaterial</code>, <code>OutlineEffect</code>, <code>OutlinePass</code>,
+		<code>HalftonePass</code> or <code>SobelOperatorShader</code>, and no <code>EffectComposer</code>. The
+		baseline we contrast every style against is our own Lambert render of the same mesh, which the demo
+		exposes as the Base style, so the comparison is a fair one.
+		</p>
+
+		<h3>The shared pipeline</h3>
+
+		<p>
+		One geometry pass fills four render targets at once: view-space normals and linear depth, albedo, the three
+		lighting terms the styles need, the mesh UVs, and screen-space motion vectors, obtained by keeping the
+		previous frame's model-view-projection matrix and taking the difference of the two projected positions. A
+		style then supplies a surface shader that reads those terms plus a chain of full-screen post passes, and the
+		line pass composites on top. Motion vectors cost almost nothing here, so every measurement that needs
+		reprojection gets them without a second render.
+		</p>
+
+		<h3>Lines</h3>
+
+		<p>
+		Silhouettes come from depth discontinuities and creases from normal discontinuities, both detected with a
+		Roberts cross over the G-buffer with separate thresholds and adjustable width. Lines also appear where two
+		different objects meet, which a pure depth test misses when the surfaces are at the same distance.
+		</p>
+
+		<p>
+		The inverted hull took two attempts. The obvious implementation extrudes each vertex along its object-space
+		normal by a fixed world distance, which makes the outline thinner as the model recedes, so the drawing no
+		longer looks as though it was made with one pen. We extrude in clip space instead. Differentiating the
+		perspective divide <code>clip.xy / clip.w</code> along the projected normal with the quotient rule gives the
+		screen-space direction the vertex normal maps to, and we normalize that in pixels and offset by the requested
+		half-width. An automated test checks that a 4-pixel outline still measures 4 pixels at three camera distances.
+		</p>
+
+		<p>
+		Reprojection, which all of the temporal metrics depend on, reads the previous frame at
+		<code>uv - motion</code>. A single depth comparison at the centre of the tap leaves ghosting along
+		disocclusions, so each of the four bilinear taps is tested on its own and rejected when its depth differs
+		from the expected depth by more than 3 percent. Motion below 0.001 pixels is treated as zero, which keeps
+		sampling noise out of a static frame.
+		</p>
+
+		<h3>Toon shading</h3>
+
+		<p>
+		Toon shading quantizes the diffuse term <code>max(N.L, 0)</code> into a chosen number of flat levels and
+		remaps the result to the unit interval. The resulting band either scales the albedo directly or indexes a 256 by 1 colour ramp
+		sampled at the centre of the band, which is how the warm-to-cool ramps in the style of Gooch et al. are
+		produced. The rim light is a hard <code>step</code> on <code>1 - N.V</code>, masked to the lit side so
+		that it does not glow in shadow, and the specular highlight is a <code>step</code> on the Blinn-Phong term
+		rather than a smooth falloff, which produces the flat blob that reads as painted rather than as plastic.
+		</p>
+
+		<h3>Hatching</h3>
+
+		<p>
+		The screen-space version layers up to four antialiased hatch directions that fade in one after another as
+		the surface gets darker. It is cheap and it looks correct in a still image, which makes it the baseline
+		the object-space version has to beat.
+		</p>
+
+		<p>
+		Object-space hatching follows Praun et al. We generate six tones at several resolutions under two nesting
+		rules: every tone contains all the strokes of the lighter tones, and every mip level contains all the strokes
+		of the coarser level above it. Nesting in tone lets the shader blend between adjacent tones without a stroke
+		ever popping in or out. Nesting in resolution makes the hardware mip chain usable, because each level was
+		drawn with the same stroke width, so a model that moves away picks up a coarser level whose strokes are still
+		about as wide in pixels. The shader blends the two tones that bracket the shaded value with hat functions over
+		seven nodes, the paper plus the six tones, which sum to one at every value. We map the texture with triplanar
+		projection rather than lapped textures, which costs three samples per tone but needs no UV atlas, so any mesh
+		a user drops into the demo works. After the milestone we added a 1024 finest level, because close-ups were
+		running past the finest 256 level and going soft.
+		</p>
+
+		<h3>Painterly styles</h3>
+
+		<p>
+		Posterization replaces each pixel with the nearest of up to eight palette colours, under a distance that mixes
+		squared RGB distance with squared luminance distance, each normalized per channel so the blend between them is
+		meaningful. At a luminance weight of 1 the image posterizes by brightness alone and holds a single-hue
+		screen-print look; at 0 it matches hue and fragments a smooth shading gradient into colour patches.
+		</p>
+
+		<p>
+		The Kuwahara filter takes the four square regions that share the current pixel as a corner, computes the
+		mean and variance of each, and returns the mean of the region with the lowest variance. The filter is not
+		separable and the region it picks depends on the image content, so the cost is O(r<sup>2</sup>) per region
+		with four regions for every pixel. That is the whole reason it is the most expensive style we have, by a
+		factor of two and a half over Base.
+		</p>
+
+		<p>
+		Watercolor follows Bousseau et al., whose model expresses every effect as a change in pigment density
+		<code>d</code>, applied to a colour as <code>c - (c - c*c)(d - 1)</code>: above 1 it darkens the way more
+		pigment would, below 1 it lightens. A separable blur abstracts the image first. Edge darkening is a difference
+		of Gaussians between the sharp surface render and the blurred one, which reproduces the dark rim a drying wash
+		leaves. Granulation samples a tileable paper height texture, turbulence adds low-frequency fbm so that density
+		varies in large blotches, and the wobble displaces the sampling coordinate by two decorrelated fbm lookups so
+		the paint does not follow the geometry exactly.
+		</p>
+
+		<h3>How this differs from the papers</h3>
+
+		<p>
+		Our tonal art maps implement the nesting properties that make Praun's method work, but we place strokes
+		procedurally rather than with the paper's priority-image placement, and we use triplanar projection in
+		place of lapped textures. From Bousseau we took the density model, the edge darkening and the turbulence,
+		and left out pigment pooling and colour bleeding between regions, both of which need a segmentation of the
+		image into wet areas that we did not build. Our Kuwahara is the classic square-region filter, which is the
+		method Kyprianidis's anisotropic version was written to improve on, so our output should be read as the
+		starting point of that paper rather than its result. Depth and crease edges follow Saito and Takahashi,
+		and the warm-to-cool ramp follows Gooch et al.
+		</p>
+
+		<h3>Problems we ran into</h3>
+
+		<p>
+		The first inverted hull extruded in world space and the outline changed thickness as the camera moved,
+		which defeats the point of drawing an outline at all. Working out the screen-space extrusion direction by
+		differentiating the perspective divide fixed it, and the three-distance test exists so that it stays
+		fixed.
+		</p>
+
+		<p>
+		Close-up hatching was blurry at the milestone. The camera was passing the finest 256 by 256 level of the
+		tonal art map, so the GPU had nothing finer to show. Adding a 1024 level and placing more strokes per tile
+		solved it.
+		</p>
+
+		<p>
+		Our first performance numbers were wrong twice over. Headless Chrome had fallen back to SwiftShader, its
+		software rasterizer, which we caught only by querying the unmasked renderer string, and the timing loop was
+		measuring the JavaScript calls rather than the GPU. WebGL queues commands, so we added a one-pixel
+		<code>readPixels</code> after each frame as a barrier and re-ran everything on the real D3D11 device with
+		vsync and the frame-rate limiter off. The coherence table below predates that fix, which is why it reports no
+		frame times.
+		</p>
+
+		<p>
+		Building the comparison against Kyprianidis turned up a limitation we had not seen. Our Kuwahara runs on a
+		render of flat-coloured, smoothly shaded geometry, and a Kuwahara filter works by flattening variation
+		inside a region. There is almost no variation to flatten, so at the default radius the output is
+		indistinguishable from the Base render, and at the maximum radius the only visible change is erosion of
+		thin features, so the filter is doing what it was written to do and the input simply does not exercise it.
+		</p>
+
+		<h3>Lessons learned</h3>
+
+		<p>
+		The most useful thing we did was measure the property we had claimed was the point of the project.
+		Screen-space hatching looks acceptable in a still frame, and without a number attached we would have had no
+		way to argue it was worse. The coherence figure of about 0.5 on every moving path says how badly it fails.
+		</p>
+
+		<p>
+		A metric can also be dominated by something other than the effect it is named after. Our line stability
+		numbers sit between 0.4 and 0.9, which sounds alarming until you notice that the lines are 2 pixels wide,
+		so a reprojection that is half a pixel off already counts most of the line as changed. The numbers are
+		only meaningful when compared against each other, and we report them that way.
+		</p>
+
+		<p>
+		On the graphics side, tonal art maps work because of how the textures are generated, not because of the
+		shader that reads them. The shader itself is a few lines of blending, and no amount of work on it
+		recovers a texture whose nesting is wrong.
+		</p>
+
+		<h2>Results</h2>
+
+		<p>
+		All images below were rendered from the demo itself on an AMD Radeon 780M through ANGLE and D3D11, at
+		1024 by 1024, with the interface hidden.
+		</p>
+
+		<h3>The result the project is about</h3>
+
+		<figure>
+			<video src="media/hatching-turntable.mp4" autoplay loop muted playsinline></video>
+			<img class="print-only" src="images/turntable_still.png" alt="One frame of the turntable comparison">
+			<figcaption>
+			Turntable of the Stanford bunny, 72 frames. Left: screen-space hatching, whose lines are pinned to the
+			screen so the surface slides underneath them. Right: object-space hatching with the tonal art map,
+			whose strokes are attached to the surface and turn with it. Both run in the same pipeline at the same
+			settings. An animated GIF of the same clip is at <a href="media/hatching-turntable.gif">media/hatching-turntable.gif</a>.
+			</figcaption>
+		</figure>
+
+		<h3>The eight styles</h3>
+
+		<div class="grid four">
+			<figure><img src="images/bunny__base.png" alt="Base"><figcaption>Base (Lambert), the starting point we compare against</figcaption></figure>
+			<figure><img src="images/max-planck__toon.png" alt="Toon"><figcaption>Toon shading with bands, rim light and stylized specular</figcaption></figure>
+			<figure><img src="images/bunny__hatch-screen.png" alt="Screen-space hatching"><figcaption>Screen-space hatching, four layers</figcaption></figure>
+			<figure><img src="images/bunny__hatch-tam.png" alt="Object-space hatching"><figcaption>Object-space hatching, tonal art map</figcaption></figure>
+			<figure><img src="images/still-life__posterize.png" alt="Posterize"><figcaption>Posterization to an eight-colour palette</figcaption></figure>
+			<figure><img src="images/still-life__kuwahara.png" alt="Kuwahara"><figcaption>Kuwahara, radius 5 (see the limitation below)</figcaption></figure>
+			<figure><img src="images/still-life__watercolor.png" alt="Watercolor"><figcaption>Watercolor: paper grain, turbulence, edge darkening, wobble</figcaption></figure>
+			<figure><img src="images/teapot__halftone.png" alt="Halftone"><figcaption>Halftone, unfinished (see what we did not finish)</figcaption></figure>
+		</div>
+
+		<h3>Lines on top of any style</h3>
+
+		<div class="grid three">
+			<figure><img src="images/bunny__base__depth-normal-edges.png" alt="Depth and normal edges"><figcaption>Depth and crease edges from the G-buffer</figcaption></figure>
+			<figure><img src="images/bunny__base__inverted-hull.png" alt="Inverted hull"><figcaption>Inverted hull, constant pixel width</figcaption></figure>
+			<figure><img src="images/max-planck__toon__depth-normal-edges.png" alt="Toon with lines"><figcaption>Toon shading combined with the line pass</figcaption></figure>
+		</div>
+
+		<h3>Stroke scale as the camera moves</h3>
+
+		<div class="grid four">
+			<figure><img src="images/dolly_screen_far.png" alt="Screen space, far"><figcaption>Screen space, far</figcaption></figure>
+			<figure><img src="images/dolly_screen_near.png" alt="Screen space, near"><figcaption>Screen space, near. The pattern never changes, so the model appears to move behind a fixed screen.</figcaption></figure>
+			<figure><img src="images/dolly_tam_far.png" alt="Object space, far"><figcaption>Object space, far</figcaption></figure>
+			<figure><img src="images/dolly_tam_near.png" alt="Object space, near"><figcaption>Object space, near. More strokes appear as the surface grows, and each stays about the same width on screen.</figcaption></figure>
+		</div>
+
+		<h3>Temporal coherence</h3>
+
+		<p>
+		Mean luminance difference over stroke pixels between each frame and the previous frame warped onto it.
+		Lower is more coherent. Each value averages 59 frame pairs of a 60-frame camera path at 1920 by 1080, over
+		the Bunny, Dragon, Teapot and Still life models. Per-model values are in
+		<a href="data/c4-hatching-comparison.md">data/c4-hatching-comparison.md</a>.
+		</p>
+
+		<table>
+			<tr><th>Camera path</th><th class="n">Screen-space hatching</th><th class="n">Object-space hatching (TAM)</th><th class="n">TAM / screen</th></tr>
+			<tr><td>Orbit</td><td class="n">0.495</td><td class="n">0.084</td><td class="n">0.17</td></tr>
+			<tr><td>Turntable</td><td class="n">0.492</td><td class="n">0.082</td><td class="n">0.17</td></tr>
+			<tr><td>Fly-by</td><td class="n">0.506</td><td class="n">0.077</td><td class="n">0.15</td></tr>
+			<tr><td>Dolly in and out</td><td class="n">0.451</td><td class="n">0.144</td><td class="n">0.32</td></tr>
+			<tr><td>Static</td><td class="n">0.000</td><td class="n">0.000</td><td class="n"></td></tr>
+		</table>
+
+		<p>
+		Screen-space hatching sits at about 0.5 on every moving path: its lines are fixed to the screen, so after
+		warping they land on paper roughly half the time, which is the shower-door effect expressed as a number.
+		Object-space hatching is about six times better on Orbit, Turntable and Fly-by, and what remains comes from
+		tone blending as the shading changes and from bilinear resampling in the warp. Dolly in and out is its hardest
+		path at a ratio of 0.32, because the GPU crosses mip levels as the distance changes and strokes from a finer
+		level fade in and out. Static returns exactly zero for every style, which is the check that the warp itself
+		introduces no error.
+		</p>
+
+		<h3>Line stability</h3>
+
+		<p>
+		Fraction of line pixels that change state between the warped previous frame and the current frame, counted
+		only over pixels the reprojection accepted. Lower is steadier. Base style, 60-frame paths at 1920 by 1080,
+		averaged over Bunny and Dragon. Raw values are in
+		<a href="data/a6-line-stability.csv">data/a6-line-stability.csv</a>.
+		</p>
+
+		<table>
+			<tr><th>Line mode</th><th class="n">Orbit</th><th class="n">Fly-by</th><th class="n">Dolly</th><th class="n">Mean</th></tr>
+			<tr><td>Depth edges</td><td class="n">0.704</td><td class="n">0.500</td><td class="n">0.200</td><td class="n">0.468</td></tr>
+			<tr><td>Normal edges</td><td class="n">0.626</td><td class="n">0.451</td><td class="n">0.201</td><td class="n">0.426</td></tr>
+			<tr><td>Depth and normal edges</td><td class="n">0.645</td><td class="n">0.454</td><td class="n">0.185</td><td class="n">0.428</td></tr>
+			<tr><td>Inverted hull</td><td class="n">0.881</td><td class="n">0.751</td><td class="n">0.533</td><td class="n">0.721</td></tr>
+			<tr><td>Inverted hull and normal edges</td><td class="n">0.665</td><td class="n">0.482</td><td class="n">0.180</td><td class="n">0.443</td></tr>
+		</table>
+
+		<p>
+		Only the ordering is meaningful here, since the absolute values are inflated by the 2-pixel line width.
+		Image-space edges are the steadiest, and combining depth with normals beats either alone because a line that
+		drops out of one detector is often still found by the other. The inverted hull is clearly the worst at 0.721,
+		which matches what it is doing: the hull is geometry, so its silhouette is recomputed every frame and moves
+		with the mesh rather than with the shading. Adding normal edges to the hull pulls the mean back to 0.443,
+		because the crease lines are stable and now make up most of the line pixels.
+		</p>
+
+		<h3>Performance</h3>
+
+		<p>
+		1920 by 1080, 120 timed frames after 8 warm-up frames, lines off, on an AMD Radeon 780M through D3D11 with
+		vsync disabled. A one-pixel readback after each frame forces the GPU to finish before the timer stops.
+		Mean is over all ten models; the slowest configuration is always the 100,000-triangle Dragon. Full data in
+		<a href="data/d4-performance.csv">data/d4-performance.csv</a>.
+		</p>
+
+		<table>
+			<tr><th>Style</th><th class="n">Mean frame time</th><th class="n">Slowest configuration</th><th class="n">Worst p95</th></tr>
+			<tr><td>Base (Lambert)</td><td class="n">2.26 ms</td><td class="n">272 fps</td><td class="n">4.50 ms</td></tr>
+			<tr><td>Toon</td><td class="n">2.22 ms</td><td class="n">281 fps</td><td class="n">4.10 ms</td></tr>
+			<tr><td>Hatching (screen space)</td><td class="n">2.21 ms</td><td class="n">284 fps</td><td class="n">4.00 ms</td></tr>
+			<tr><td>Hatching (object space, TAM)</td><td class="n">2.63 ms</td><td class="n">211 fps</td><td class="n">5.40 ms</td></tr>
+			<tr><td>Posterize</td><td class="n">2.43 ms</td><td class="n">266 fps</td><td class="n">4.40 ms</td></tr>
+			<tr><td>Watercolor</td><td class="n">4.52 ms</td><td class="n">166 fps</td><td class="n">6.90 ms</td></tr>
+			<tr><td>Kuwahara</td><td class="n">5.91 ms</td><td class="n">130 fps</td><td class="n">8.80 ms</td></tr>
+			<tr><td>Halftone (unfinished)</td><td class="n">2.22 ms</td><td class="n">281 fps</td><td class="n">4.10 ms</td></tr>
+		</table>
+
+		<p>
+		We met the 60 fps target from the proposal in all 80 style and model combinations, with the slowest sitting
+		at 130 fps and the worst single frame anywhere in the sweep at 8.80 ms, which is still half the 16.7 ms
+		budget. Object-space hatching costs 0.4 ms more than the screen-space version, and that is what buys the six-fold
+		coherence improvement.
+		</p>
+
+		<p>
+		Triangle count turns out to be a poor predictor of cost. At 1920 by 1080 this renderer is fragment bound.
+		</p>
+
+		<table>
+			<tr><th>Model</th><th class="n">Triangles</th><th class="n">Base style</th></tr>
+			<tr><td>Teapot</td><td class="n">2,464</td><td class="n">611 fps</td></tr>
+			<tr><td>Still life</td><td class="n">22,094</td><td class="n">525 fps</td></tr>
+			<tr><td>Max Planck</td><td class="n">50,801</td><td class="n">510 fps</td></tr>
+			<tr><td>Dragon</td><td class="n">100,000</td><td class="n">272 fps</td></tr>
+			<tr><td>Torus knot</td><td class="n">1,048,576</td><td class="n">281 fps</td></tr>
+		</table>
+
+		<p>
+		The million-triangle torus knot renders faster than the 100,000-triangle Dragon. Across a 400-fold range
+		of triangle counts the frame rate varies by about a factor of two, and it tracks how much of the screen
+		the model covers rather than how many triangles it has, because every style pays per covered pixel through
+		the same chain of full-screen passes.
+		</p>
+
+		<h3>Comparison with published results</h3>
+
+		<p>
+		We had planned to compare against hand-drawn references, but nobody on the team draws well enough for that
+		comparison to mean anything. We compared against the published figures of the papers we implemented
+		instead, which has the advantage that the reference is the result we were aiming at.
+		</p>
+
+		<div class="grid four compare">
+			<figure><img src="images/ref_praun_teaser.png" alt="Praun 2001 teaser"><figcaption>Praun et al. 2001, teaser figure</figcaption></figure>
+			<figure><img src="images/bunny__hatch-tam.png" alt="Our TAM bunny"><figcaption>Ours, object-space hatching on the bunny</figcaption></figure>
+			<figure><img src="images/ref_praun_hand.png" alt="Praun 2001 hand"><figcaption>Praun et al. 2001, hatched hand</figcaption></figure>
+			<figure><img src="images/max-planck__hatch-tam.png" alt="Our TAM Max Planck"><figcaption>Ours, object-space hatching on Max Planck</figcaption></figure>
+		</div>
+
+		<p>
+		The comparison with Praun is the closest match we have. Stroke density tracks tone the same way, strokes
+		follow the surface, and stroke width holds roughly constant on screen. Two differences are visible. Their
+		strokes bend to follow surface curvature, because they build a direction field over the mesh and lay strokes
+		along it, whereas our triplanar projection picks a direction from the dominant axis and the strokes stay
+		straight within each projection. Their darkest tones are also much denser than ours, which comes from their
+		stroke placement rather than from the blending.
+		</p>
+
+		<div class="grid two compare">
+			<figure><img src="images/ref_bousseau.png" alt="Bousseau 2006"><figcaption>Bousseau et al. 2006, watercolor result</figcaption></figure>
+			<figure><img src="images/still-life__watercolor.png" alt="Our watercolor"><figcaption>Ours, watercolor on the still life</figcaption></figure>
+		</div>
+
+		<p>
+		Paper grain, turbulent density variation and darkened edges are all present in ours and recognizably the same
+		effects. What is missing is the effect we did not implement: their pigment pools at the bottom of wet areas
+		and bleeds between neighbouring regions, which is what makes their image look like paint that was still wet.
+		Ours reads as a tinted render with paper texture over it. Closing that gap needs a segmentation of the frame
+		into wet areas.
+		</p>
+
+		<div class="grid three compare">
+			<figure><img src="images/ref_kyprianidis.png" alt="Kyprianidis 2009"><figcaption>Kyprianidis et al. 2009, anisotropic Kuwahara on a photograph</figcaption></figure>
+			<figure><img src="images/still-life__base.png" alt="Our base"><figcaption>Ours, Base render of the still life</figcaption></figure>
+			<figure><img src="images/still-life__kuwahara__r12.png" alt="Our Kuwahara at radius 12"><figcaption>Ours, Kuwahara at the maximum radius of 12</figcaption></figure>
+		</div>
+
+		<p>
+		This comparison did not work. Kyprianidis filters photographs, which carry fine detail at every scale, and the
+		filter's job is to collapse that detail into flat painted regions while keeping the edges. Our input is a
+		render of flat-coloured, smoothly shaded geometry, which has almost no detail to collapse. At the default
+		radius our Kuwahara output is indistinguishable from the Base render, and at the maximum radius of 12, shown
+		above, the only visible change is erosion of the torus knot's thin features and rounding of the cube's
+		corners, which reads as damage. To make this style demonstrate anything we would have to feed the filter an
+		image with real high-frequency content, either by giving the pass a photographic input or by putting surface
+		texture into the scene.
+		</p>
+
+		<h3>What we did not finish</h3>
+
+		<p>
+		Halftone dots are specified and wired into the pipeline but the shader still returns the inverted tone
+		instead of a dot pattern, so the style renders as a smooth grey inversion. Stroke scale, the metric that
+		would have measured average stroke spacing in pixels across a dolly, is unimplemented, so the near and far
+		comparison above is shown visually rather than as a number. Of the aspirational goals in the proposal we
+		attempted none: no stippling, no object-space halftone, no suggestive contours, no style blending and no
+		short film. The toon shading colour ramp quantizes the already-quantized band value a second time, which
+		leaves some ramp slots unused at band counts above five; the default of three bands is unaffected.
+		</p>
+
+		<h2>References</h2>
+
+		<ul>
+			<li>T. Saito and T. Takahashi. Comprehensible Rendering of 3-D Shapes. SIGGRAPH 1990. Depth and crease edge detection.</li>
+			<li>A. Gooch, B. Gooch, P. Shirley and E. Cohen. A Non-Photorealistic Lighting Model for Automatic Technical Illustration. SIGGRAPH 1998. Warm-to-cool ramp.</li>
+			<li>E. Praun, H. Hoppe, M. Webb and A. Finkelstein. Real-Time Hatching. SIGGRAPH 2001. Tonal art maps and the nesting properties.</li>
+			<li>C. Curtis, S. Anderson, J. Seims, K. Fleischer and D. Salesin. Computer-Generated Watercolor. SIGGRAPH 1997. Background for the watercolor effects.</li>
+			<li>A. Bousseau, M. Kaplan, J. Thollot and F. Sillion. Interactive Watercolor Rendering with Temporal Coherence and Abstraction. NPAR 2006. Pigment density model, edge darkening, turbulence.</li>
+			<li>J. E. Kyprianidis, H. Kang and J. D&ouml;llner. Image and Video Abstraction by Anisotropic Kuwahara Filtering. Computer Graphics Forum, 2009. The anisotropic extension of the filter we implemented.</li>
+			<li>D. DeCarlo, A. Finkelstein, S. Rusinkiewicz and A. Santella. Suggestive Contours for Conveying Shape. SIGGRAPH 2003. Read, not implemented.</li>
+			<li>P. B&eacute;nard, A. Bousseau and J. Thollot. State-of-the-Art Report on Temporal Coherence for Stylized Animations. Computer Graphics Forum, 2011. Framing for the coherence measurements.</li>
+			<li>three.js documentation, <a href="https://threejs.org/docs">threejs.org/docs</a>. Mesh loading, camera controls and WebGL context setup only.</li>
+			<li>Test meshes from the Stanford 3D Scanning Repository and the course homeworks.</li>
+		</ul>
+
+		<h2>Contributions from each team member</h2>
+
+		<p>
+		<b>Rakesh Mehta</b> built the shared pipeline and the line work. That covers the multiple-render-target
+		G-buffer pass with screen-space motion vectors, depth-discontinuity silhouettes and normal-discontinuity
+		creases with a Roberts cross, lines at object boundaries, the constant-pixel-width inverted hull including
+		the clip-space extrusion derivation, the guarded frame reprojection that every temporal metric depends on,
+		and the line stability metric. The same work includes the automated WebGL test harness that compiles the
+		real shaders and checks the pixels they produce, 48 checks across the line and hull code, and the CPU test
+		suites for reprojection and line stability.
+		</p>
+
+		<p>
+		<b>Lena Mohammed Alabdulwahab</b> built the toon shading family: band quantization of the diffuse term,
+		the colour ramp path with ramp generation, the hard-edged rim light masked to the lit side, and the
+		thresholded Blinn-Phong highlight. The halftone style and the stroke scale metric also belong to this track,
+		and both are listed above as unfinished.
+		</p>
+
+		<p>
+		<b>Kway Ler Koon</b> built both hatching styles and the coherence measurement. That covers the
+		multi-layer screen-space hatching, the tonal art map generator with nesting in both tone and resolution,
+		the 1024 finest level added for close-ups and the batched stroke placement that made it fast enough to
+		generate, the object-space hatching shader with hat-function tone blending and triplanar projection, and
+		the temporal coherence metric together with the four-model comparison run that produced the coherence
+		table. Ler Koon also set up the repository, the demo page, and the proposal and milestone webpages.
+		</p>
+
+		<p>
+		<b>Alex Siek Min Ping</b> built the painterly styles and the performance work. That covers posterization
+		with the mixed RGB and luminance palette match, the Kuwahara filter, the watercolor chain implementing
+		Bousseau's density model with edge darkening, granulation, turbulence and wobble, and the frame-time
+		measurement including the GPU barrier needed to make the timings real. Alex ran the full performance sweep of 85
+		measurements and the line stability sweep, produced the render set and the comparison against the
+		published figures, and wrote this report.
+		</p>
+
+		</div>
+	</body>
+</html>
